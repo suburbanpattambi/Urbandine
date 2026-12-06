@@ -805,6 +805,12 @@ function initScroll() {
       gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", toggleActions: "play none none reverse" } });
     });
 
+    /* ---- Quick nav buttons ---- */
+    if ($(".quicknav")) {
+      gsap.from(".quicknav__eyebrow", { y: 20, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: ".quicknav", start: "top 92%" } });
+      gsap.from(".quicknav__list li", { y: 36, opacity: 0, scale: 0.94, duration: 0.9, ease: "power4.out", stagger: 0.07, clearProps: "transform", scrollTrigger: { trigger: ".quicknav__list", start: "top 94%" } });
+    }
+
     /* ---- Cards (staggered batches) ---- */
     ["#platters .pcard", ".rcard", ".ccard", ".evcard"].filter((sel) => $(sel)).forEach((sel) => {
       gsap.set(sel, { y: 80, opacity: 0 });
